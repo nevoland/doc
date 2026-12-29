@@ -1,0 +1,15 @@
+{
+  "answers": {
+    "name": "doc",
+    "title": "@nevoland/doc",
+    "description": "📚 Renders the documentation of every major version of a package with TypeDoc, for its demo site.",
+    "owner": "nevoland",
+    "author": "David Bonnet <david@bonnet.cc>",
+    "publish": true,
+    "package": "@nevoland/doc",
+    "registry": "https://registry.npmjs.org",
+    "client": false,
+    "server": false,
+    "template": false
+  }
+}

@@ -4,10 +4,6 @@ logs
 npm-debug.log*
 node_modules
 dist
-# part:client
-/public
-vite
-# /part:client
 *.local
 /coverage
 
@@ -20,3 +16,10 @@ vite
 *.njsproj
 *.sln
 *.sw?
+
+# Documentation, rendered by `npm run build:doc`
+/doc
+
+# Playwright
+test-results
+playwright-report
