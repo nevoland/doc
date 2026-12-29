@@ -1,107 +1,54 @@
 /// <reference types="vitest/config" />
 import { resolve } from "node:path";
 
-// part:client
-import preact from "@preact/preset-vite";
-import tailwindcss from "@tailwindcss/vite";
-// /part:client
-import {
-  // part:client
-  defaultClientConditions,
-  // /part:client
-  defineConfig,
-} from "vite";
+import { defineConfig } from "vite";
 import moduleList from "vite-plugin-module-list";
 
-export default defineConfig(
-  (
-    // part:client
-    { mode },
-    // /part:client
-  ) => ({
-    // part:client
-    base: "/",
-    build: {
-      emptyOutDir: true,
-      outDir: resolve("public"),
-      reportCompressedSize: false,
-      rollupOptions: {
-        output: {
-          assetFileNames: "[hash].[ext]",
-          chunkFileNames: "[hash].js",
-          entryFileNames: "[hash].js",
-        },
-      },
-      sourcemap: true,
-    },
-    clearScreen: false,
-    // part:server
-    define: {
-      "import.meta.env.SERVER_URL": JSON.stringify(
-        process.env.SERVER_URL ?? "",
-      ),
-    },
-    // /part:server
-    // /part:client
-    plugins: [
-      moduleList({
-        mode: {
-          extension: "js",
-          language: "ts",
-          type: true,
-        },
-        outputPath: resolve("lib/types.ts"),
-        rootPath: resolve("lib/types"),
-      }),
-      moduleList({
-        mode: {
-          extension: "js",
-          language: "ts",
-        },
-        outputPath: resolve("lib/tools.ts"),
-        rootPath: resolve("lib/tools"),
-      }),
-      // part:client
-      moduleList({
-        mode: {
-          extension: "js",
-          language: "ts",
-        },
-        outputPath: resolve("src/client/components.ts"),
-        rootPath: resolve("src/client/components"),
-      }),
-      moduleList({
-        mode: {
-          extension: "js",
-          language: "ts",
-        },
-        outputPath: resolve("src/client/tools.ts"),
-        rootPath: resolve("src/client/tools"),
-      }),
-      preact(),
-      tailwindcss(),
-      // /part:client
-    ],
-    // part:client
-    publicDir: resolve("src/public"),
-    resolve: {
-      conditions: [...defaultClientConditions, mode],
-    },
-    root: "src/client",
-    // /part:client
-    test: {
-      coverage: {
-        include: ["{lib,src}/**/*.{js,ts,tsx}"],
-        reporter: ["text"],
-        thresholds: {
-          // Raised by `npm test` whenever coverage improves, toward a goal of 80%
-          autoUpdate: true,
-          branches: 0,
-          functions: 4.16,
-          lines: 0.9,
-          statements: 0.89,
-        },
+export default defineConfig({
+  plugins: [
+    moduleList({
+      mode: { extension: true, language: "ts", type: true },
+      outputPath: resolve("lib/types.ts"),
+      rootPath: resolve("lib/types"),
+    }),
+    moduleList({
+      mode: { extension: true, language: "ts" },
+      outputPath: resolve("lib/tools.ts"),
+      rootPath: resolve("lib/tools"),
+    }),
+  ],
+  test: {
+    coverage: {
+      exclude: [
+        "lib/cli.ts",
+        "lib/main.ts",
+        "lib/tools.ts",
+        "lib/types.ts",
+        "lib/types/**",
+      ],
+      include: ["lib/**/*.ts"],
+      reporter: ["text"],
+      thresholds: {
+        // Raised by `npm test` whenever coverage improves, toward a goal of 80%
+        autoUpdate: true,
+        branches: 83.43,
+        functions: 90.29,
+        lines: 88.25,
+        statements: 88.38,
       },
     },
-  }),
-);
+    // Git commands of the tests ignore the configuration of the machine, such as commit signing, and commit with this identity
+    env: {
+      GIT_AUTHOR_EMAIL: "test@example.com",
+      GIT_AUTHOR_NAME: "Test",
+      GIT_COMMITTER_EMAIL: "test@example.com",
+      GIT_COMMITTER_NAME: "Test",
+      GIT_CONFIG_GLOBAL: "/dev/null",
+      GIT_CONFIG_NOSYSTEM: "1",
+    },
+    // The Playwright specs of `tests/` run with `npm run test:browser`
+    include: ["lib/**/*.test.ts"],
+    // Tests that run TypeDoc, Git or npm take a few seconds
+    testTimeout: 60_000,
+  },
+});

@@ -1,9 +1,6 @@
 {
   "recommendations": [
     "oxc.oxc-vscode",
-    // part:client
-    "bradlc.vscode-tailwindcss",
-    // /part:client
     "vitest.explorer"
   ]
 }

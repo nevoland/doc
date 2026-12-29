@@ -1,19 +1,22 @@
 {
-  "name": "{{package}}",
+  "name": "@nevoland/doc",
   "private": true,
   "version": "0.0.0",
-  "description": "🏛️ Base repository for building JavaScript apps or libraries.",
+  "description": "📚 Renders the documentation of every major version of a package with TypeDoc, for its demo site.",
   "type": "module",
   "main": "./dist/main.js",
   "exports": {
     "types": "./dist/main.d.ts",
     "import": "./dist/main.js"
   },
-  "author": "{{author}}",
+  "bin": {
+    "doc": "dist/cli.js"
+  },
+  "author": "David Bonnet <david@bonnet.cc>",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/{{owner}}/{{name}}.git"
+    "url": "git+https://github.com/nevoland/doc.git"
   },
   "files": [
     "dist",
@@ -22,30 +25,19 @@
     "!lib/**/*.test.*",
     "!src",
     "!src/old",
-    "README.md",
-    "doc/",
-    "!doc/.nojekyll"
+    "README.md"
   ],
   "imports": {
-    "#lib": "./lib/main.ts",
-    "#main.css": {
-      "development": "./src/client/main.dev.css",
-      "test": "./src/client/main.dev.css",
-      "default": "./src/client/main.css"
-    }
+    "#lib": "./lib/main.ts"
   },
   "scripts": {
-    "with": "node --env-file=${npm_config_env:-.env.local} $(which npm)",
-    "dev": "node src/server/watch.js",
-    "start": "node --env-file-if-exists=.env --env-file-if-exists=${ENV_PATH:-.env} src/server/main.ts",
     "dev:test": "vitest --update --root=./",
     "test": "npm run lint && npm run format && npm run test:unit:coverage",
     "test:unit": "vitest run --root=./",
     "test:unit:coverage": "vitest run --root=./ --coverage",
+    "test:browser": "playwright test",
     "build:lib": "rm -rf dist; tsc --noCheck --project tsconfig.package.json",
-    "build:doc": "npm exec --yes --package=typescript@5.9.2 --package=typedoc@0.28.20 --package=typedoc-plugin-markdown@4.12.0 -- typedoc",
-    "build:doc:save": "npm run build:doc && git add -A && git commit -a -m 'Update doc'",
-    "build:app": "vite build",
+    "build:doc": "node lib/cli.ts",
     "prepare": "npm run build:lib",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
@@ -57,35 +49,18 @@
     "access": "public"
   },
   "devDependencies": {
-    "@nevoland/get-global": "^2.1.1",
-    "@preact/preset-vite": "^2.10.6",
-    "@tailwindcss/vite": "^4.3.5",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
-    "clsx": "^2.1.1",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "pino-pretty": "^13.2.0",
-    "preact": "^11.3.0",
-    "realue": "^5.0.0-beta.1",
     "setup-github": "^1.8.0",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^7.1.2",
-    "unchangeable": "^2.2.1",
     "vite": "^8.4.4",
     "vite-plugin-module-list": "^3.0.1",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
-    "cors": "^2.8.6",
-    "express": "^5.3.0",
-    "pino": "^10.4.0",
-    "pino-abstract-transport": "^3.0.0",
-    "pino-http": "^11.0.0"
-  },
-  "overrides": {
-    "preact": "$preact"
+    "typedoc": "0.28.20",
+    "typescript": "5.9.2"
   }
 }
